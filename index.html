@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#efe1c0" />
+<title>Sita Ram Diwan Chand — Purveyors of Chole Bhature since 1955 · Old Delhi</title>
+<meta name="description" content="Since 1955, the original chole bhature of Old Delhi — hand-kneaded, slow-cooked, and unchanged for three generations. A taste of authentic, vintage Delhi, delivered." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=EB+Garamond:ital,wght@0,400..800;1,400..600&family=Marcellus+SC&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ░░░ TEXTURE LAYERS ░░░ -->
+<div class="paper" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- ░░░ CUSTOM CURSOR ░░░ -->
+<div class="cursor" aria-hidden="true">
+  <div class="cursor__dot"></div>
+  <div class="cursor__ring"></div>
+  <div class="cursor__label"></div>
+</div>
+
+<!-- ░░░ SCROLL PROGRESS (brass thread) ░░░ -->
+<div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+
+<!-- ░░░ PRELOADER — the seal forms ░░░ -->
+<div class="loader" id="loader">
+  <div class="loader__inner">
+    <svg class="loader__seal" viewBox="0 0 200 200" aria-hidden="true">
+      <defs>
+        <path id="loopPath" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/>
+      </defs>
+      <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="1" opacity=".4"/>
+      <circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="503" stroke-dashoffset="503" class="loader__ring"/>
+      <text class="loader__around" font-size="11" letter-spacing="4">
+        <textPath href="#loopPath" startOffset="0">· SITA RAM DIWAN CHAND · PURVEYORS OF CHOLE BHATURE · OLD DELHI </textPath>
+      </text>
+      <text x="100" y="92" text-anchor="middle" class="loader__mono">SRDC</text>
+      <text x="100" y="120" text-anchor="middle" class="loader__estd">EST. 1955</text>
+    </svg>
+    <span class="loader__count"><em id="loaderNum">0</em><i>%</i></span>
+    <span class="loader__tag script">a bite of old Delhi</span>
+  </div>
+</div>
+
+<!-- ░░░ MASTHEAD NAV ░░░ -->
+<nav class="nav" id="nav">
+  <a href="#hero" class="nav__logo" data-cursor="home">
+    <span class="nav__orn">❦</span>
+    <span class="nav__name">
+      <b>Sita Ram Diwan Chand</b>
+      <i>Purveyors of Chole Bhature · since 1955</i>
+    </span>
+  </a>
+  <ul class="nav__links">
+    <li><a href="#menu" data-cursor="hover">Bill of Fare</a></li>
+    <li><a href="#story" data-cursor="hover">Our Story</a></li>
+    <li><a href="#craft" data-cursor="hover">The Craft</a></li>
+    <li><a href="#shops" data-cursor="hover">Our Shops</a></li>
+  </ul>
+  <button class="nav__cart is-empty magnetic" id="cartBtn" data-cursor="order" aria-label="Your order">
+    <span class="nav__cart-ico">🧺</span><span>Order</span><span class="nav__cart-count" id="cartCount">0</span>
+  </button>
+  <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+</nav>
+
+<!-- ░░░ HERO ░░░ -->
+<header class="hero" id="hero">
+  <span class="frame frame--tl" aria-hidden="true">❦</span>
+  <span class="frame frame--tr" aria-hidden="true">❦</span>
+  <span class="frame frame--bl" aria-hidden="true">❦</span>
+  <span class="frame frame--br" aria-hidden="true">❦</span>
+
+  <div class="hero__copy">
+    <span class="eyebrow reveal-up"><i>✦</i> Born in the lanes of Paharganj · 1955 <i>✦</i></span>
+    <h1 class="hero__title">
+      <span class="line"><span class="w">The</span> <span class="w it">Original</span></span>
+      <span class="line"><span class="w">Chole</span> <span class="w">Bhature</span></span>
+      <span class="line small"><span class="w">of</span> <span class="w it">Old&nbsp;Delhi</span></span>
+    </h1>
+    <span class="hero__script script">since nineteen fifty-five</span>
+    <p class="hero__sub reveal-up">It began on a single bicycle outside the DAV School — one pot of chana, dough kneaded by hand at dawn, and a recipe a family has refused to change for three generations. Taste the Delhi your grandfather remembers.</p>
+    <div class="hero__cta reveal-up">
+      <a href="#menu" class="btn btn--solid magnetic" data-cursor="order"><span>Taste the Tradition</span></a>
+      <a href="#story" class="btn btn--ghost magnetic" data-cursor="hover"><span>Read our story</span></a>
+    </div>
+    <div class="hero__stats reveal-up">
+      <div class="stat"><b data-count="1955">1955</b><span>where it all began</span></div>
+      <div class="rule" aria-hidden="true"></div>
+      <div class="stat"><b data-count="3">0</b><span>generations, one recipe</span></div>
+      <div class="rule" aria-hidden="true"></div>
+      <div class="stat"><b data-count="4">0</b><span>shops across Delhi-NCR</span></div>
+    </div>
+  </div>
+
+  <!-- engraved illustration + wax seal -->
+  <div class="hero__art" id="heroArt">
+    <svg class="engrave" viewBox="0 0 520 560" xmlns="http://www.w3.org/2000/svg" aria-label="An engraving of a steaming plate of chole bhature">
+      <!-- ornamental oval frame -->
+      <ellipse cx="260" cy="280" rx="238" ry="262" class="ln ln--thin draw"/>
+      <ellipse cx="260" cy="280" rx="224" ry="248" class="ln draw"/>
+      <text class="engrave__top" x="260" y="58" text-anchor="middle">— ESTABLISHED 1955 —</text>
+      <text class="engrave__bot" x="260" y="520" text-anchor="middle">OLD DELHI</text>
+
+      <!-- steam -->
+      <path class="ln ln--thin draw steam-ln" d="M214 150 q-22 -26 4 -50 q24 -22 2 -48"/>
+      <path class="ln ln--thin draw steam-ln" d="M262 142 q-22 -26 4 -50 q24 -22 2 -48"/>
+      <path class="ln ln--thin draw steam-ln" d="M310 150 q-22 -26 4 -50 q24 -22 2 -48"/>
+
+      <!-- plate -->
+      <ellipse cx="260" cy="392" rx="196" ry="58" class="ln draw"/>
+      <ellipse cx="260" cy="386" rx="196" ry="58" class="ln draw"/>
+      <ellipse cx="260" cy="382" rx="150" ry="42" class="ln ln--thin draw"/>
+
+      <!-- bhatura back -->
+      <path class="ln draw" d="M150 360 q-30 -70 46 -96 q92 -30 138 26 q26 50 -22 90 q-84 60 -162 -20z"/>
+      <!-- bhatura front -->
+      <path class="ln draw" d="M196 404 q-54 -24 -44 -94 q12 -76 104 -68 q94 8 96 82 q2 70 -76 86 q-44 8 -80 -6z"/>
+      <!-- bhatura hatch (texture) -->
+      <path class="ln ln--hatch draw" d="M214 356 q40 -16 78 4 M206 378 q46 -18 92 6 M212 398 q40 -14 80 4"/>
+
+      <!-- chana bowl -->
+      <ellipse cx="356" cy="300" rx="92" ry="66" class="ln draw"/>
+      <ellipse cx="356" cy="292" rx="78" ry="54" class="ln ln--thin draw"/>
+      <g class="ln ln--thin draw chana">
+        <circle cx="330" cy="280" r="9"/><circle cx="364" cy="272" r="10"/><circle cx="390" cy="296" r="9"/>
+        <circle cx="342" cy="306" r="9"/><circle cx="376" cy="306" r="9"/><circle cx="356" cy="288" r="8"/>
+      </g>
+
+      <!-- garnish: chilli + lemon -->
+      <path class="ln draw" d="M120 250 q40 -28 78 -6" />
+      <path class="ln ln--thin draw" d="M120 250 q12 8 30 6" />
+      <path class="ln draw" d="M408 214 a30 30 0 0 1 28 6 l-28 22 z"/>
+    </svg>
+
+    <!-- WAX SEAL -->
+    <div class="seal" data-cursor="taste" aria-hidden="true">
+      <svg viewBox="0 0 160 160">
+        <defs>
+          <radialGradient id="wax" cx="38%" cy="34%" r="75%">
+            <stop offset="0" stop-color="#9a3322"/><stop offset="60%" stop-color="#7a2718"/><stop offset="100%" stop-color="#561a0f"/>
+          </radialGradient>
+          <path id="sealText" d="M80,80 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/>
+        </defs>
+        <circle cx="80" cy="80" r="72" fill="url(#wax)"/>
+        <circle cx="80" cy="80" r="66" fill="none" stroke="rgba(255,225,190,.35)" stroke-width="1.5"/>
+        <circle cx="80" cy="80" r="50" fill="none" stroke="rgba(255,225,190,.25)" stroke-width="1"/>
+        <text fill="#f3dcae" font-size="11.5" letter-spacing="3" font-family="'Marcellus SC',serif">
+          <textPath href="#sealText" startOffset="2%">· THREE GENERATIONS · ONE RECIPE · UNCHANGED ·</textPath>
+        </text>
+        <text x="80" y="74" text-anchor="middle" fill="#f3dcae" font-size="26" font-family="'Playfair Display',serif" font-style="italic">Est.</text>
+        <text x="80" y="104" text-anchor="middle" fill="#f3dcae" font-size="28" font-family="'Marcellus SC',serif" letter-spacing="2">1955</text>
+      </svg>
+    </div>
+  </div>
+
+  <a href="#menu" class="hero__scroll" data-cursor="hover" aria-label="Scroll to the menu">
+    <span>see the menu</span><i></i>
+  </a>
+</header>
+
+<!-- ░░░ NEWSPAPER TICKER ░░░ -->
+<div class="strip" aria-hidden="true">
+  <div class="strip__track">
+    <span>Hand-kneaded at dawn</span><b>❖</b><span>Chana slow-cooked for hours</span><b>❖</b><span>A recipe unchanged since 1955</span><b>❖</b><span>Puffed in pure heat</span><b>❖</b>
+    <span>Hand-kneaded at dawn</span><b>❖</b><span>Chana slow-cooked for hours</span><b>❖</b><span>A recipe unchanged since 1955</span><b>❖</b><span>Puffed in pure heat</span><b>❖</b>
+  </div>
+</div>
+
+<!-- ░░░ BILL OF FARE — the centerpiece ░░░ -->
+<section class="menu" id="menu">
+  <div class="menu__head">
+    <span class="kicker">Bill of Fare</span>
+    <h2 class="section-title">Set upon the <span class="it">table</span></h2>
+    <div class="menu__orn" aria-hidden="true">❦ ❖ ❦</div>
+    <p class="section-sub">The whole legend, plated and priced as it always has been. Choose your dishes, pile them into your thali, and we&rsquo;ll cook them fresh on order.</p>
+    <ul class="menu__assure">
+      <li><b>23</b><span>dishes on offer</span></li>
+      <li><b><span class="veg-dot" aria-hidden="true"></span>100%</b><span>pure vegetarian</span></li>
+      <li><b>★ 4.8</b><span>over 40,000 plates</span></li>
+      <li><b>Fresh</b><span>cooked to order</span></li>
+    </ul>
+    <div class="menu__filters" id="filters"></div>
+  </div>
+  <div class="menu__grid" id="grid"></div>
+  <div class="menu__foot">
+    <span class="veg-dot" aria-hidden="true"></span>
+    <p>Every dish is pure vegetarian and cooked to order. Prices inclusive of taxes · FSSAI&nbsp;№&nbsp;13318005000418</p>
+  </div>
+</section>
+
+<!-- ░░░ THE PROMISE — values band ░░░ -->
+<section class="promise">
+  <div class="promise__head">
+    <span class="kicker">Why the queue never ends</span>
+    <h2 class="section-title">A promise kept since <span class="it">1955</span></h2>
+  </div>
+  <div class="promise__grid">
+    <article class="vow"><div class="vow__ico">🪔</div><h3>Unchanged Recipe</h3><p>Seven decades on — the same chana, the same hand-ground masala. Not a pinch altered.</p></article>
+    <article class="vow"><div class="vow__ico">🌿</div><h3>Pure Vegetarian</h3><p>Always, and without exception, the way Old Delhi has eaten it for generations.</p></article>
+    <article class="vow"><div class="vow__ico">🔥</div><h3>Cooked to Order</h3><p>Bhature are puffed the very moment your order lands — never sitting, never reheated.</p></article>
+    <article class="vow"><div class="vow__ico">🛵</div><h3>Delivered Hot</h3><p>From our kadhai to your door across Delhi-NCR, sealed warm and arriving fast.</p></article>
+  </div>
+</section>
+
+<!-- ░░░ BRING IT HOME ░░░ -->
+<section class="home" id="packaged">
+  <div class="home__inner">
+    <div class="home__copy">
+      <span class="kicker">An heirloom for your shelf</span>
+      <h2 class="section-title">The kitchen of 1955,<br><span class="it">jarred &amp; sealed.</span></h2>
+      <p class="section-sub">Ready-to-eat chole, aloo, bhatura mix &amp; dal makhni — the very recipe, hand-sealed and carried to your door, anywhere in India. Heat, plate, and remember Delhi.</p>
+      <a href="#menu" class="btn btn--solid magnetic" data-cursor="order"><span>Shop the pantry</span></a>
+    </div>
+    <div class="home__cards">
+      <div class="tin"><span class="tin__tag">−22%</span><div class="tin__ico">🫙</div><h4>Chole</h4><p>300g · the original chana</p><div class="tin__price"><s>₹135</s><b>₹105</b></div></div>
+      <div class="tin"><span class="tin__tag">−24%</span><div class="tin__ico">🥔</div><h4>Aaloo</h4><p>300g · spiced &amp; smooth</p><div class="tin__price"><s>₹125</s><b>₹95</b></div></div>
+      <div class="tin"><span class="tin__tag">−19%</span><div class="tin__ico">🫓</div><h4>Bhatura Mix</h4><p>fry-fresh in minutes</p><div class="tin__price"><s>₹175</s><b>₹141</b></div></div>
+      <div class="tin"><span class="tin__tag">−27%</span><div class="tin__ico">🍲</div><h4>Dal Makhni</h4><p>simmered overnight</p><div class="tin__price"><s>₹150</s><b>₹109</b></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ OUR STORY — sepia album, horizontal ░░░ -->
+<section class="story" id="story">
+  <div class="story__pin">
+    <div class="story__head">
+      <span class="kicker">Our Story</span>
+      <h2 class="story__title script">Seventy years<br><span class="serif">in the making</span></h2>
+      <p class="story__lead">Drag through the family album — every plate today carries the fingerprints of the one before it.</p>
+    </div>
+    <div class="story__track" id="hTrack">
+      <article class="leaf">
+        <div class="leaf__photo"><span class="leaf__ico">🚲</span><span class="leaf__stamp">1955</span></div>
+        <span class="leaf__year">1955</span>
+        <h3>A bicycle &amp; a pot</h3>
+        <p>Sita Ram Ji &amp; Diwan Chand Ji, newly arrived from across the border, begin selling chole bhature from a single bicycle outside Paharganj&rsquo;s DAV School.</p>
+      </article>
+      <article class="leaf">
+        <div class="leaf__photo"><span class="leaf__ico">🏛️</span><span class="leaf__stamp">1970s</span></div>
+        <span class="leaf__year">1970s</span>
+        <h3>The Imperial corner</h3>
+        <p>A stall rises opposite the old Imperial Cinema. Queues form before noon; the little shop near Chanakya Hotel becomes a Delhi institution.</p>
+      </article>
+      <article class="leaf">
+        <div class="leaf__photo"><span class="leaf__ico">🏪</span><span class="leaf__stamp">2008</span></div>
+        <span class="leaf__year">2008</span>
+        <h3>Carried northward</h3>
+        <p>The third generation — Rajiv &amp; Utsav Kohli — open the first dedicated shop in Pitampura, the recipe travelling with them, untouched.</p>
+      </article>
+      <article class="leaf">
+        <div class="leaf__photo"><span class="leaf__ico">📜</span><span class="leaf__stamp">2017</span></div>
+        <span class="leaf__year">2017</span>
+        <h3>Sealed for the shelf</h3>
+        <p>Paschim Vihar opens, and the family begins jarring its chana &amp; spice for kitchens far from Delhi — the same taste, now travel-ready.</p>
+      </article>
+      <article class="leaf leaf--now">
+        <div class="leaf__photo"><span class="leaf__ico">❦</span><span class="leaf__stamp">Today</span></div>
+        <span class="leaf__year">Today</span>
+        <h3>The same soul</h3>
+        <p>Four kitchens across Delhi-NCR, one cast-iron kadhai of a recipe. Older hands have passed it on — the taste has refused to change.</p>
+      </article>
+    </div>
+    <div class="story__rail"><span class="story__rail-fill" id="hRail"></span></div>
+  </div>
+</section>
+
+<!-- ░░░ THE CRAFT — pinned, draws itself in ░░░ -->
+<section class="craft" id="craft">
+  <div class="craft__sticky">
+    <div class="craft__visual" aria-hidden="true">
+      <svg class="kadhai" viewBox="0 0 460 420" xmlns="http://www.w3.org/2000/svg">
+        <!-- rising heat -->
+        <path class="ln ln--thin cdraw" d="M180 120 q-20 -30 6 -56 q26 -26 2 -54"/>
+        <path class="ln ln--thin cdraw" d="M230 108 q-20 -30 6 -56 q26 -26 2 -54"/>
+        <path class="ln ln--thin cdraw" d="M280 120 q-20 -30 6 -56 q26 -26 2 -54"/>
+        <!-- kadhai bowl -->
+        <path class="ln cdraw" d="M70 210 q160 110 320 0"/>
+        <ellipse cx="230" cy="210" rx="160" ry="40" class="ln cdraw"/>
+        <!-- handles -->
+        <path class="ln cdraw" d="M70 206 q-34 -6 -40 18 q-2 18 18 18"/>
+        <path class="ln cdraw" d="M390 206 q34 -6 40 18 q2 18 -18 18"/>
+        <!-- bhature floating -->
+        <path class="ln cdraw" d="M150 196 q-22 -34 22 -46 q44 -10 52 22 q6 30 -30 38 q-30 6 -44 -14z"/>
+        <path class="ln cdraw" d="M250 200 q-18 -30 22 -40 q40 -8 48 20 q6 26 -26 34 q-28 6 -44 -14z"/>
+        <!-- bubbles / hatch -->
+        <g class="ln ln--thin cdraw"><circle cx="200" cy="216" r="5"/><circle cx="232" cy="222" r="4"/><circle cx="266" cy="216" r="5"/><circle cx="180" cy="224" r="3"/></g>
+        <!-- ladle -->
+        <path class="ln cdraw" d="M330 170 l70 -96"/>
+        <ellipse cx="332" cy="176" rx="26" ry="12" class="ln cdraw"/>
+        <text class="craft__cap" x="230" y="312" text-anchor="middle">— MADE BY HAND, THE WAY IT ALWAYS WAS —</text>
+      </svg>
+    </div>
+    <div class="craft__lines">
+      <span class="kicker kicker--light">The Craft</span>
+      <h2 class="craft__h" data-c="0">Dough <span class="it">rested</span>, never rushed.</h2>
+      <h2 class="craft__h" data-c="1">Chana that simmers for <span class="it">hours</span>.</h2>
+      <h2 class="craft__h" data-c="2">A masala ground by <span class="it">hand</span>.</h2>
+      <h2 class="craft__h" data-c="3">Puffed golden in <span class="it">pure heat</span>.</h2>
+      <p class="craft__note script">— from a recipe kept for three generations</p>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ THE GUEST BOOK — testimonials ░░░ -->
+<section class="guest">
+  <div class="guest__head">
+    <span class="kicker">From the guest book</span>
+    <h2 class="section-title">Three generations of <span class="it">regulars</span></h2>
+  </div>
+  <div class="guest__grid">
+    <figure class="quote">
+      <span class="quote__mark" aria-hidden="true">&ldquo;</span>
+      <blockquote>Tastes exactly like the plate my father queued for outside Imperial in the seventies. Nothing has changed — thank goodness.</blockquote>
+      <figcaption><span class="script">Anjali Mehra</span><i>Pitampura · regular since 1998</i></figcaption>
+    </figure>
+    <figure class="quote">
+      <span class="quote__mark" aria-hidden="true">&ldquo;</span>
+      <blockquote>The bhature actually puff up like clouds, and the chana has a depth you simply cannot fake. The best in the city, full stop.</blockquote>
+      <figcaption><span class="script">Rohit Sehgal</span><i>Gurugram · Sunday loyalist</i></figcaption>
+    </figure>
+    <figure class="quote">
+      <span class="quote__mark" aria-hidden="true">&ldquo;</span>
+      <blockquote>I posted the sealed packs to my son in Toronto. He rang the very moment he ate — a little homesick, and very, very happy.</blockquote>
+      <figcaption><span class="script">Mrs. Khanna</span><i>Paschim Vihar · since 2017</i></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ░░░ OUR SHOPS ░░░ -->
+<section class="shops" id="shops">
+  <div class="shops__head">
+    <span class="kicker">Our Shops</span>
+    <h2 class="section-title">Four doors. <span class="it">One soul.</span></h2>
+    <p class="section-sub">Walk in for the full experience, or let us bring the kadhai to you — every counter pours the same chana, the same lassi, the same 1955.</p>
+  </div>
+  <div class="shops__grid">
+    <article class="board" data-cursor="hover">
+      <span class="board__since">estd. 2008</span>
+      <h3>Pitampura</h3>
+      <p>MD-2, DDA Market, near Kohat Enclave Metro, New Delhi</p>
+      <a href="tel:+919999937406" class="board__tel">9999&nbsp;937&nbsp;406</a>
+      <span class="board__hours">10 am – 11 pm · open all week</span>
+    </article>
+    <article class="board" data-cursor="hover">
+      <span class="board__since">estd. 2017</span>
+      <h3>Paschim Vihar</h3>
+      <p>G-104, Shivam Tower A2, DDA Complex, New Delhi 110063</p>
+      <a href="tel:+919999419406" class="board__tel">9999&nbsp;419&nbsp;406</a>
+      <span class="board__hours">10 am – 11 pm · open all week</span>
+    </article>
+    <article class="board" data-cursor="hover">
+      <span class="board__since">estd. 2023</span>
+      <h3>Gurugram · Sec 46</h3>
+      <p>DSS 203, Huda Market, Sector 46, Gurugram, Haryana 122003</p>
+      <a href="tel:+918510006221" class="board__tel">8510&nbsp;006&nbsp;221</a>
+      <span class="board__hours">10 am – 11 pm · open all week</span>
+    </article>
+    <article class="board" data-cursor="hover">
+      <span class="board__since">estd. recent</span>
+      <h3>Faridabad</h3>
+      <p>SCO-D, BPTP Parklands, Park Street, Sector 85, Faridabad 121002</p>
+      <a href="tel:+919266490091" class="board__tel">9266&nbsp;490&nbsp;091</a>
+      <span class="board__hours">10 am – 11 pm · open all week</span>
+    </article>
+  </div>
+</section>
+
+<!-- ░░░ CERTIFICATE OF AUTHENTICITY ░░░ -->
+<section class="cert" id="cert">
+  <div class="cert__paper">
+    <span class="cert__corner cert__corner--tl" aria-hidden="true"></span>
+    <span class="cert__corner cert__corner--tr" aria-hidden="true"></span>
+    <span class="cert__corner cert__corner--bl" aria-hidden="true"></span>
+    <span class="cert__corner cert__corner--br" aria-hidden="true"></span>
+    <span class="kicker">By appointment of three generations</span>
+    <h2 class="cert__title">Certificate of <span class="it">Authenticity</span></h2>
+    <p class="cert__body">This plate is prepared to the original 1955 formula of Sita Ram Diwan Chand — the same chana, the same hand-ground masala, the same dough rested before dawn. Nothing has been modernised. Nothing has been hurried.</p>
+    <div class="cert__sign">
+      <div class="cert__sig"><span class="script">Rajiv Kohli</span><i>Third generation</i></div>
+      <div class="cert__medal" data-cursor="taste" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <defs><radialGradient id="brass" cx="40%" cy="34%" r="72%"><stop offset="0" stop-color="#e6c878"/><stop offset="60%" stop-color="#b0852f"/><stop offset="100%" stop-color="#7c5a16"/></radialGradient></defs>
+          <circle cx="60" cy="60" r="52" fill="url(#brass)"/>
+          <circle cx="60" cy="60" r="44" fill="none" stroke="rgba(60,40,10,.4)" stroke-width="1.5"/>
+          <text x="60" y="50" text-anchor="middle" font-family="'Marcellus SC',serif" font-size="11" fill="#3a280a">SINCE</text>
+          <text x="60" y="76" text-anchor="middle" font-family="'Playfair Display',serif" font-size="26" fill="#3a280a">1955</text>
+        </svg>
+      </div>
+      <div class="cert__sig"><span class="script">Utsav Kohli</span><i>Third generation</i></div>
+    </div>
+    <p class="cert__fssai">FSSAI Licence № 13318005000418</p>
+  </div>
+</section>
+
+<!-- ░░░ CATERING ░░░ -->
+<section class="cater">
+  <div class="cater__card">
+    <span class="kicker kicker--light">At your gathering</span>
+    <h2>From our kadhai<br>to your <span class="it">celebration</span>.</h2>
+    <p>Weddings, festivals, an office that deserves better — we bring the live bhatura counter and the queue-worthy chana to you.</p>
+    <a href="#join" class="btn btn--solid magnetic" data-cursor="order"><span>Enquire for catering</span></a>
+  </div>
+</section>
+
+<!-- ░░░ JOIN THE LEDGER (newsletter / coupon) ░░░ -->
+<section class="cta" id="join">
+  <div class="cta__inner">
+    <span class="kicker">A welcome token</span>
+    <h2 class="section-title">Sign the <span class="it">guest book</span></h2>
+    <p class="section-sub">Leave your address and we&rsquo;ll post you code <b class="code">WELCOME10</b> — ten percent off your first plate, and word of every festive batch before the queue forms.</p>
+    <form class="cta__form" id="ctaForm" onsubmit="return false;">
+      <input type="email" placeholder="your good name &amp; email" aria-label="email" required />
+      <button class="btn btn--solid magnetic" data-cursor="order"><span>Claim WELCOME10</span></button>
+    </form>
+    <p class="cta__done" id="ctaDone">Welcome to the family — <b>WELCOME10</b> is yours. ❦</p>
+  </div>
+</section>
+
+<!-- ░░░ FOOTER ░░░ -->
+<footer class="foot">
+  <div class="foot__top">
+    <div class="foot__brand">
+      <span class="foot__orn" aria-hidden="true">❦</span>
+      <span class="foot__mark">Sita Ram Diwan&nbsp;Chand</span>
+      <p>Purveyors of the original chole bhature of Old Delhi — peddled since 1955, perfected ever since.</p>
+      <div class="foot__social">
+        <a href="https://instagram.com/_sitaramdiwanchand_/" target="_blank" rel="noopener" data-cursor="hover">Instagram</a>
+        <a href="https://facebook.com/sitaramdiwanchandpitampura" target="_blank" rel="noopener" data-cursor="hover">Facebook</a>
+        <a href="https://wa.me/919873417780" target="_blank" rel="noopener" data-cursor="hover">WhatsApp</a>
+      </div>
+    </div>
+    <div class="foot__col">
+      <h5>The House</h5>
+      <a href="#story" data-cursor="hover">Our Story</a>
+      <a href="#craft" data-cursor="hover">The Craft</a>
+      <a href="#menu" data-cursor="hover">Bill of Fare</a>
+      <a href="#shops" data-cursor="hover">Our Shops</a>
+    </div>
+    <div class="foot__col">
+      <h5>Care</h5>
+      <a href="#" data-cursor="hover">Catering</a>
+      <a href="#" data-cursor="hover">Return Policy</a>
+      <a href="#" data-cursor="hover">Shipping &amp; Delivery</a>
+      <a href="#" data-cursor="hover">Terms &amp; Privacy</a>
+    </div>
+    <div class="foot__col">
+      <h5>Call upon us</h5>
+      <a href="mailto:sitaramrajivkohli@gmail.com" data-cursor="hover">sitaramrajivkohli@gmail.com</a>
+      <a href="tel:+919999937406" data-cursor="hover">+91 9999 937 406</a>
+      <span class="foot__fssai">FSSAI № 13318005000418</span>
+    </div>
+  </div>
+  <div class="foot__base">
+    <span>© 1955–2026 Sita Ram Diwan Chand. A recipe, faithfully kept.</span>
+    <button class="foot__top-btn magnetic" data-cursor="hover" id="toTop">Back to top ↑</button>
+  </div>
+  <div class="foot__giant" aria-hidden="true">SRDC</div>
+</footer>
+
+<!-- ░░░ CART — the Order Chit ░░░ -->
+<div class="cart" id="cart" aria-hidden="true">
+  <div class="cart__overlay" id="cartOverlay"></div>
+  <aside class="cart__panel" role="dialog" aria-label="Your order">
+    <header class="cart__head">
+      <span class="kicker">Order Chit</span>
+      <h3>Your Thali</h3>
+      <button class="cart__close" id="cartClose" aria-label="Close">✕</button>
+    </header>
+    <div class="cart__items" id="cartItems"></div>
+    <footer class="cart__foot">
+      <div class="cart__row"><span>Subtotal</span><b id="cartTotal">₹0</b></div>
+      <p class="cart__note">Use code <b>WELCOME10</b> for 10% off your first order.</p>
+      <button class="btn btn--solid cart__checkout" id="cartCheckout"><span>Place Order</span></button>
+    </footer>
+  </aside>
+</div>
+
+<!-- ░░░ SCRIPTS ░░░ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
