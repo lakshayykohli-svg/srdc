@@ -68,6 +68,7 @@
   <button class="nav__cart is-empty magnetic" id="cartBtn" data-cursor="order" aria-label="Your order">
     <span class="nav__cart-ico">🧺</span><span>Order</span><span class="nav__cart-count" id="cartCount">0</span>
   </button>
+  <button class="nav__signin magnetic" id="authBtn" data-cursor="hover">Sign In</button>
   <button class="nav__burger" id="burger" aria-label="Menu"><span></span><span></span></button>
 </nav>
 
@@ -483,10 +484,86 @@
   </aside>
 </div>
 
+<!-- ░░░ SIGN-IN MODAL ░░░ -->
+<div class="modal" id="authModal" aria-hidden="true">
+  <div class="modal__overlay" data-close-auth></div>
+  <div class="modal__box" role="dialog" aria-label="Sign in">
+    <button class="modal__x" data-close-auth aria-label="Close">✕</button>
+    <span class="kicker">Patrons' Entrance</span>
+    <h3 class="modal__title">Sign In</h3>
+    <p class="modal__sub">Sign in to place your order — by password, or with a one-time OTP.</p>
+
+    <div class="auth__tabs">
+      <button type="button" class="auth__tab is-on" data-mode="pw">Password</button>
+      <button type="button" class="auth__tab" data-mode="otp">Login with OTP</button>
+    </div>
+
+    <!-- PASSWORD MODE -->
+    <form id="authForm" class="form auth__pane" data-pane="pw" autocomplete="off">
+      <label>Mobile Number
+        <input type="tel" id="authMobile" inputmode="numeric" maxlength="10" placeholder="10-digit mobile" required>
+      </label>
+      <label>Password
+        <input type="password" id="authPassword" placeholder="Your password" required>
+      </label>
+      <div class="form__msg" id="authMsg"></div>
+      <button type="submit" class="btn btn--solid" id="authSubmit"><span>Sign In</span></button>
+    </form>
+
+    <!-- OTP MODE -->
+    <form id="otpForm" class="form auth__pane is-hidden" data-pane="otp" autocomplete="off">
+      <label>Mobile Number
+        <input type="tel" id="otpMobile" inputmode="numeric" maxlength="10" placeholder="10-digit registered mobile" required>
+      </label>
+      <button type="button" class="btn btn--ghost" id="otpSend"><span>Send OTP</span></button>
+      <div id="otpStep2" class="is-hidden">
+        <label>Enter OTP
+          <input type="tel" id="otpCode" inputmode="numeric" maxlength="6" placeholder="6-digit code from SMS">
+        </label>
+        <label>Set a Password <small>(min 8 characters — used next time)</small>
+          <input type="password" id="otpPassword" placeholder="Choose a password" minlength="8">
+        </label>
+        <button type="submit" class="btn btn--solid" id="otpSubmit"><span>Verify &amp; Sign In</span></button>
+      </div>
+      <div class="form__msg" id="otpMsg"></div>
+    </form>
+
+    <p class="modal__hint">OTP is sent by SMS to your registered mobile.</p>
+  </div>
+</div>
+
+<!-- ░░░ CHECKOUT MODAL ░░░ -->
+<div class="modal" id="coModal" aria-hidden="true">
+  <div class="modal__overlay" data-close-co></div>
+  <div class="modal__box" role="dialog" aria-label="Checkout">
+    <button class="modal__x" data-close-co aria-label="Close">✕</button>
+    <span class="kicker">Delivery Chit</span>
+    <h3 class="modal__title">Where to?</h3>
+    <form id="coForm" class="form">
+      <label>Name<input type="text" id="coName" required></label>
+      <label>Mobile<input type="tel" id="coMobile" maxlength="10" required></label>
+      <label>Full Delivery Address<textarea id="coAddress" rows="2" placeholder="House no. / street / pincode" required></textarea></label>
+      <label>Delivery Area / Locality
+        <input type="text" id="coLocality" list="coLocalityList" autocomplete="off" placeholder="Start typing your area, e.g. Ashok Vihar" required>
+        <datalist id="coLocalityList"></datalist>
+        <small id="coLocalityHint" class="co__locality-hint"></small>
+      </label>
+      <label>Note (optional)<input type="text" id="coNote" placeholder="Any cooking / delivery instructions"></label>
+      <div class="co__summary"><span>Subtotal</span><b id="coSub">₹0</b></div>
+      <div class="co__summary"><span>Delivery charge</span><b id="coDelivery">—</b></div>
+      <div class="co__summary co__summary--total"><span>Total Payable</span><b id="coTotal">₹0</b></div>
+      <div class="form__msg" id="coMsg"></div>
+      <button type="submit" class="btn btn--solid" id="coSubmit"><span>Confirm Order</span></button>
+      <p class="modal__hint">Delivery is charged by distance from the serving outlet to your area.</p>
+    </form>
+  </div>
+</div>
+
 <!-- ░░░ SCRIPTS ░░░ -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

@@ -14,7 +14,9 @@
   const lerp = (a, b, n) => a + (b - a) * n;
 
   /* ─────────── 1 · BILL OF FARE DATA ─────────── */
-  const MENU = [
+  /* NOTE: this hardcoded list is the OFFLINE FALLBACK only.
+     On load we fetch the real menu from /api/menu (live backend) and replace it. */
+  let MENU = [
     { c:'chole', ico:'🍛', name:'Chole Bhature with Aloo',  desc:'Two cloud-puffed bhature, slow-cooked chana & spiced aloo.', price:106, loved:true },
     { c:'chole', ico:'🫓', name:'Chole Bhature, no Aloo',   desc:'The purist plate — just chana & bhature, as it began in 1955.', price:106 },
     { c:'chole', ico:'🥣', name:'Single Chole Plate',       desc:'A bowl of our generational kabuli-chana masala.', price:53 },
@@ -44,7 +46,7 @@
     { c:'sweet', ico:'🌾', name:'Whole Wheat Biscuit (400g)', desc:'Wholesome, lightly sweet, everyday crunch.', price:189, was:290 },
     { c:'sweet', ico:'🍮', name:'Gulab Jamun',                desc:'Warm, syrup-soaked, melt-on-the-tongue.', price:120, loved:true },
   ];
-  const FILTERS = [
+  let FILTERS = [
     { k:'all',   label:'The Whole Table' },
     { k:'chole', label:'Chole Bhature' },
     { k:'combo', label:'Combinations' },
@@ -53,7 +55,7 @@
     { k:'pack',  label:'From the Pantry' },
     { k:'sweet', label:'Sweets & Biscuits' },
   ];
-  const TAGS = { chole:'Signature', combo:'Combination', meal:'Meal for One', drink:'From the Churn', pack:'From the Pantry', sweet:'Sweet' };
+  let TAGS = { chole:'Signature', combo:'Combination', meal:'Meal for One', drink:'From the Churn', pack:'From the Pantry', sweet:'Sweet' };
 
   /* ─────────── 2 · CART STATE ─────────── */
   const cart = new Map();                              // id (index) -> qty
@@ -79,7 +81,7 @@
           <span class="food-card__tag">${TAGS[m.c]||''}</span>
           ${m.loved?`<span class="food-card__loved">♥ Loved</span>`:''}
         </div>
-        <div class="food-card__ico">${m.ico}</div>
+        <div class="food-card__ico">${m.img?`<img class="food-card__img" src="${m.img}" alt="${m.name}" loading="lazy" onerror="this.replaceWith(document.createTextNode('${m.ico||'🍽️'}'))">`:(m.ico||'🍽️')}</div>
         <h3 class="food-card__name">${m.name}</h3>
         <p class="food-card__desc">${m.desc}</p>
         <div class="food-card__foot">
@@ -133,7 +135,7 @@
     } else {
       wrap.innerHTML = [...cart].map(([id,q]) => { const m = MENU[id]; return `
         <div class="cart__item">
-          <span class="cart__item-ico">${m.ico}</span>
+          <span class="cart__item-ico">${m.img?`<img src="${m.img}" alt="" loading="lazy">`:m.ico}</span>
           <div class="cart__item-info">
             <h4>${m.name}</h4>
             <div class="cart__item-line">₹${m.price} × ${q} = ${fmt(m.price*q)}</div>
@@ -166,12 +168,248 @@
     });
     $('#cartCheckout')?.addEventListener('click', () => {
       if(cart.size === 0) return;
-      const items = cartCount(), ids = [...cart.keys()];
-      cart.clear(); saveCart(); updateCount(); ids.forEach(syncCard);
-      const wrap = $('#cartItems');
-      if(wrap) wrap.innerHTML = `<div class="cart__thanks"><span>❦</span><h4>Order placed!</h4><p>Your ${items} item${items>1?'s are':' is'} on the way. <b>WELCOME10</b> applied with our thanks.</p></div>`;
-      const tot = $('#cartTotal'); if(tot) tot.textContent = '₹0';
+      startCheckout();
     });
+  })();
+
+  /* ─────────── 2c · AUTH + REAL CHECKOUT (orders go to the POS) ─────────── */
+  const AUTH_KEY = 'srdc_auth';
+  const getAuth   = () => { try { return JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); } catch(_){ return null; } };
+  const setAuthLS = a  => { try { localStorage.setItem(AUTH_KEY, JSON.stringify(a)); } catch(_){} };
+  const clearAuth = () => { try { localStorage.removeItem(AUTH_KEY); } catch(_){} };
+
+  function refreshAuthBtn(){
+    const b = $('#authBtn'); if(!b) return;
+    const a = getAuth();
+    b.textContent = a && a.user ? ('Hi, ' + String(a.user.user_name || 'You').split(' ')[0]) : 'Sign In';
+    b.classList.toggle('is-in', !!a);
+  }
+  function openModal(sel){ const m = $(sel); if(!m) return; m.classList.add('is-open'); m.setAttribute('aria-hidden','false'); lenis?.stop(); }
+  function closeModal(sel){ const m = $(sel); if(!m) return; m.classList.remove('is-open'); m.setAttribute('aria-hidden','true'); lenis?.start(); }
+
+  $('#authBtn')?.addEventListener('click', () => {
+    const a = getAuth();
+    if(a){ if(confirm('Sign out of ' + (a.user.user_name || 'your account') + '?')){ clearAuth(); refreshAuthBtn(); } }
+    else openModal('#authModal');
+  });
+  $$('[data-close-auth]').forEach(el => el.addEventListener('click', () => closeModal('#authModal')));
+  $$('[data-close-co]').forEach(el => el.addEventListener('click', () => closeModal('#coModal')));
+  addEventListener('keydown', e => { if(e.key === 'Escape'){ closeModal('#authModal'); closeModal('#coModal'); } });
+
+  // Sign in
+  $('#authForm')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = $('#authMsg'), btn = $('#authSubmit');
+    const mobile = $('#authMobile').value.trim(), password = $('#authPassword').value;
+    msg.style.color = ''; msg.textContent = 'Signing in…'; btn.disabled = true;
+    try {
+      const r = await fetch('/api/heritage/login', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ mobile, password }) });
+      const d = await r.json();
+      if(d && d.status && d.data && d.data.jwt){
+        setAuthLS({ jwt: d.data.jwt, user: d.user_data || {} });
+        refreshAuthBtn(); msg.textContent = '';
+        closeModal('#authModal');
+        if(cart.size > 0) startCheckout();
+      } else {
+        msg.textContent = (d && d.msg) ? d.msg : 'Invalid mobile or password.';
+      }
+    } catch(_){ msg.textContent = 'Could not reach the server.'; }
+    btn.disabled = false;
+  });
+
+  // Auth mode tabs (Password / OTP)
+  $$('.auth__tab').forEach(tab => tab.addEventListener('click', () => {
+    const mode = tab.dataset.mode;
+    $$('.auth__tab').forEach(t => t.classList.toggle('is-on', t === tab));
+    $$('.auth__pane').forEach(p => p.classList.toggle('is-hidden', p.dataset.pane !== mode));
+  }));
+
+  // Send OTP (SMS to registered mobile)
+  $('#otpSend')?.addEventListener('click', async () => {
+    const msg = $('#otpMsg'), btn = $('#otpSend');
+    const mobile = $('#otpMobile').value.trim();
+    if(!/^[0-9]{10}$/.test(mobile)){ msg.style.color = ''; msg.textContent = 'Enter a valid 10-digit mobile.'; return; }
+    msg.style.color = ''; msg.textContent = 'Sending OTP…'; btn.disabled = true;
+    try {
+      const r = await fetch('/api/heritage/send-otp', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ mobile }) });
+      const d = await r.json();
+      if(d && d.status){
+        $('#otpStep2').classList.remove('is-hidden');
+        msg.style.color = 'var(--olive)'; msg.textContent = 'OTP sent by SMS to ' + mobile + '.';
+      } else {
+        msg.style.color = ''; msg.textContent = (d && d.msg) ? d.msg : 'Could not send OTP.';
+      }
+    } catch(_){ msg.textContent = 'Could not reach the server.'; }
+    btn.disabled = false;
+  });
+
+  // Verify OTP + sign in
+  $('#otpForm')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = $('#otpMsg'), btn = $('#otpSubmit');
+    const mobile = $('#otpMobile').value.trim(), otp = $('#otpCode').value.trim(), password = $('#otpPassword').value;
+    if(otp === '' || password.length < 8){ msg.style.color = ''; msg.textContent = 'Enter the OTP and a password of 8+ characters.'; return; }
+    msg.style.color = ''; msg.textContent = 'Verifying…'; btn.disabled = true;
+    try {
+      const r = await fetch('/api/heritage/login-otp', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ mobile, otp, password }) });
+      const d = await r.json();
+      if(d && d.status && d.data && d.data.jwt){
+        setAuthLS({ jwt: d.data.jwt, user: d.user_data || {} });
+        refreshAuthBtn(); msg.textContent = '';
+        closeModal('#authModal');
+        if(cart.size > 0) startCheckout();
+      } else {
+        msg.style.color = ''; msg.textContent = (d && d.msg) ? d.msg : 'Invalid OTP.';
+      }
+    } catch(_){ msg.textContent = 'Could not reach the server.'; }
+    btn.disabled = false;
+  });
+
+  // ── Delivery localities (area -> charge + serving outlet) ──
+  let LOCALITIES = [], selectedLoc = null, deliveryCharge = 0, localitiesLoaded = false;
+
+  async function loadLocalities(){
+    if(localitiesLoaded) return;
+    try {
+      const r = await fetch('/api/heritage/locations', { headers:{ 'Accept':'application/json' } });
+      const d = await r.json();
+      if(d && d.success && Array.isArray(d.localities)){
+        LOCALITIES = d.localities;
+        const dl = $('#coLocalityList');
+        if(dl) dl.innerHTML = LOCALITIES.map(l =>
+          `<option value="${String(l.location).replace(/"/g,'&quot;')}">${l.area} · ₹${l.charge}</option>`).join('');
+        localitiesLoaded = true;
+      }
+    } catch(_){ /* leave empty; address still works */ }
+  }
+
+  function recomputeTotals(){
+    const sub = cartTotal();
+    if($('#coSub')) $('#coSub').textContent = fmt(sub);
+    deliveryCharge = selectedLoc ? (selectedLoc.charge || 0) : 0;
+    if($('#coDelivery')) $('#coDelivery').textContent = selectedLoc ? fmt(deliveryCharge) : '—';
+    if($('#coTotal')) $('#coTotal').textContent = fmt(sub + deliveryCharge);
+  }
+
+  $('#coLocality')?.addEventListener('input', () => {
+    const val = $('#coLocality').value.trim().toLowerCase();
+    selectedLoc = LOCALITIES.find(l => String(l.location).trim().toLowerCase() === val) || null;
+    const hint = $('#coLocalityHint');
+    if(hint) hint.textContent = selectedLoc
+      ? ('Served by ' + selectedLoc.outlet + ' · delivery ₹' + selectedLoc.charge)
+      : (val ? 'Pick your area from the suggestions to calculate delivery.' : '');
+    recomputeTotals();
+  });
+
+  // Begin checkout (require login first)
+  function startCheckout(){
+    if(cart.size === 0) return;
+    const a = getAuth();
+    if(!a){ closeCart(); openModal('#authModal'); return; }
+    $('#coName').value   = a.user.user_name || '';
+    $('#coMobile').value = a.user.mobile || '';
+    selectedLoc = null;
+    if($('#coLocality')) $('#coLocality').value = '';
+    if($('#coLocalityHint')) $('#coLocalityHint').textContent = '';
+    $('#coMsg').textContent = '';
+    recomputeTotals();
+    loadLocalities();
+    closeCart(); openModal('#coModal');
+  }
+
+  // Confirm order -> sends to POS via the API
+  $('#coForm')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    const a = getAuth(); if(!a){ openModal('#authModal'); return; }
+    const msg = $('#coMsg'), btn = $('#coSubmit');
+    if(!selectedLoc){ msg.style.color = ''; msg.textContent = 'Please pick your delivery area from the suggestions.'; return; }
+    msg.style.color = ''; msg.textContent = 'Placing your order…'; btn.disabled = true;
+    const sub = cartTotal();
+    const total = sub + deliveryCharge;
+    const items = [...cart].map(([id,q]) => ({ item_id: MENU[id].id || '', name: MENU[id].name, qty: q }));
+    const today = new Date().toISOString().slice(0,10);
+    const order = {
+      mobile: $('#coMobile').value.trim(), customer_name: $('#coName').value.trim(),
+      total: total, order_amount: sub, delivery_charges: deliveryCharge,
+      status: 'Payment Pending', delivery_status: 'Pending',
+      outlet: selectedLoc.outlet, order_type: 'Delivery',
+      area: selectedLoc.area, location: selectedLoc.location,
+      discount: 0, delivery_date: today, delivery_time_slot: 'ASAP',
+      channel: 'WEB', packing_charges: 0,
+      order_instruction: $('#coNote').value.trim(), gst: 0,
+      address: $('#coAddress').value.trim(), items
+    };
+    const finishOrder = (orderId, paymentId) => {
+      const n = cartCount(), ids = [...cart.keys()];
+      cart.clear(); saveCart(); updateCount(); ids.forEach(syncCard); renderCart();
+      const paidLine = paymentId ? `<p class="co__ref">Paid ✓ · Payment ${paymentId}</p>` : '';
+      $('#coForm').innerHTML = `<div class="cart__thanks"><span>❦</span><h4>Order Confirmed!</h4><p>Thank you, ${order.customer_name}. Your ${n} item${n>1?'s have':' has'} (₹${total}, incl. ₹${deliveryCharge} delivery) sent to the <b>${order.outlet}</b> kitchen.</p><p class="co__ref">Order ref: ${orderId || '—'}</p>${paidLine}</div>`;
+    };
+    try {
+      // 1) create the order (also creates the Razorpay order) and get the pay key
+      const r = await fetch('/api/heritage/order', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ token: a.jwt, order }) });
+      const d = await r.json();
+      if(!(d && d.status && d.order_id)){
+        msg.textContent = (d && d.msg) ? d.msg : 'Could not create order. Please try again.';
+        btn.disabled = false; return;
+      }
+      // 2) if Razorpay isn't available (offline), the order is still placed
+      if(typeof Razorpay === 'undefined' || !d.paykey){
+        finishOrder(d.order_id, '');
+        return;
+      }
+      // 3) open the Razorpay payment popup
+      msg.textContent = 'Opening secure payment…';
+      const rzp = new Razorpay({
+        key: d.paykey, order_id: d.order_id, amount: Math.round(total*100), currency: 'INR',
+        name: 'Sita Ram Diwan Chand', description: 'Order ' + d.order_id,
+        prefill: { name: order.customer_name, contact: order.mobile, email: (a.user.email || '') },
+        theme: { color: '#7a2718' },
+        handler: async function(resp){
+          // 4) verify the payment signature server-side
+          msg.style.color = ''; msg.textContent = 'Verifying payment…';
+          try {
+            const vr = await fetch('/api/heritage/verify', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({
+              razorpay_order_id: resp.razorpay_order_id,
+              razorpay_payment_id: resp.razorpay_payment_id,
+              razorpay_signature: resp.razorpay_signature
+            }) });
+            const vd = await vr.json();
+            if(vd && vd.valid){ finishOrder(d.order_id, resp.razorpay_payment_id); }
+            else { msg.textContent = 'Payment could not be verified. If money was deducted it will be refunded.'; btn.disabled = false; }
+          } catch(_){ msg.textContent = 'Could not verify payment.'; btn.disabled = false; }
+        },
+        modal: { ondismiss: function(){ msg.style.color = ''; msg.textContent = 'Payment cancelled — your order was not paid.'; btn.disabled = false; } }
+      });
+      rzp.on('payment.failed', function(){ msg.style.color = ''; msg.textContent = 'Payment failed. Please try again.'; btn.disabled = false; });
+      rzp.open();
+    } catch(_){ msg.textContent = 'Could not reach the server.'; btn.disabled = false; }
+  });
+
+  refreshAuthBtn();
+
+  /* ─────────── 2b · LIVE MENU (real data from /api/menu) ─────────── */
+  /* The demo menu above renders instantly as a fallback; here we upgrade it
+     with the real categories/items/prices/photos from the backend. If the
+     backend is unreachable (offline), the demo menu simply stays. */
+  (function loadRealMenu(){
+    fetch('/api/menu', { headers:{ 'Accept':'application/json' } })
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if(!data || !data.success || !Array.isArray(data.items) || !data.items.length) return;
+        MENU = data.items.map(it => ({
+          c: it.c, name: it.name, desc: it.desc || '',
+          price: +it.price || 0, img: it.img || '', ico:'🍽️', id: it.id || ''
+        }));
+        if(Array.isArray(data.filters) && data.filters.length){
+          FILTERS = [{ k:'all', label:'The Whole Table' }].concat(data.filters);
+          TAGS = {}; data.filters.forEach(f => { TAGS[f.k] = f.label; });
+        }
+        cart.clear(); saveCart();           // demo cart indices don't map to real items
+        buildMenu(); updateCount(); renderCart();
+        if(window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 250);
+      })
+      .catch(() => { /* offline / no backend -> keep demo menu */ });
   })();
 
   /* ─────────── 3 · DRAW-ON ENGRAVING UTILITY ─────────── */

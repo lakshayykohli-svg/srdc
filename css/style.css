@@ -263,6 +263,8 @@ ul{list-style:none}
 .food-card__tag{align-self:flex-start;font-family:var(--ff-caps);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
   color:var(--brass-deep);border:1px solid var(--brass);padding:4px 11px;margin-bottom:14px}
 .food-card__ico{font-size:60px;line-height:1;text-align:center;margin:4px 0 14px;filter:sepia(.35) drop-shadow(0 8px 10px rgba(60,35,12,.28))}
+.food-card__img{width:122px;height:122px;object-fit:cover;border-radius:50%;display:block;margin:0 auto;border:2px solid rgba(106,83,58,.3)}
+.cart__item-ico img{width:50px;height:50px;object-fit:cover;border-radius:50%;display:block}
 .food-card__name{font-family:var(--ff-disp);font-weight:600;font-size:21px;line-height:1.16;text-align:center}
 .food-card__desc{font-style:italic;color:var(--ink-soft);font-size:15px;text-align:center;margin:7px 0 16px;min-height:42px}
 .food-card__foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;
@@ -534,3 +536,43 @@ ul{list-style:none}
   body,a,button{cursor:auto}
   .craft__h{opacity:1;position:relative;top:auto;margin-bottom:18px}
 }
+
+/* ─────────── SIGN-IN BUTTON + MODALS (ordering) ─────────── */
+.nav__signin{font-family:var(--ff-caps);font-size:13px;letter-spacing:.06em;padding:9px 17px;margin-left:10px;
+  border:1px solid rgba(106,83,58,.55);border-radius:2px;background:transparent;color:var(--ink);cursor:pointer;
+  transition:background .3s,color .3s;white-space:nowrap}
+.nav__signin:hover{background:var(--ink);color:var(--paper)}
+.nav__signin.is-in{background:rgba(122,39,24,.12);border-color:var(--oxblood);color:var(--oxblood)}
+
+.modal{position:fixed;inset:0;z-index:300;display:none}
+.modal.is-open{display:block}
+.modal__overlay{position:absolute;inset:0;background:rgba(40,25,10,.55)}
+.modal__box{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:min(440px,92vw);max-height:90vh;overflow:auto;background:var(--paper);
+  border:1px solid rgba(106,83,58,.45);border-radius:4px;padding:32px 30px;box-shadow:var(--shadow)}
+.modal__x{position:absolute;top:14px;right:16px;border:none;background:none;font-size:19px;cursor:pointer;color:var(--ink-soft)}
+.modal__title{font-family:var(--ff-disp);font-size:30px;line-height:1.1;margin:6px 0 6px}
+.modal__sub{font-family:var(--ff-serif);font-style:italic;color:var(--ink-soft);margin-bottom:20px;font-size:15px}
+.form label{display:block;font-family:var(--ff-caps);font-size:12.5px;letter-spacing:.04em;margin-bottom:14px;color:var(--ink-soft)}
+.form input,.form textarea,.form select{width:100%;margin-top:6px;padding:11px 13px;
+  border:1px solid rgba(106,83,58,.4);border-radius:3px;background:var(--paper-hi);
+  font-family:var(--ff-serif);font-size:15px;color:var(--ink);box-sizing:border-box}
+.form input:focus,.form textarea:focus,.form select:focus{outline:none;border-color:var(--oxblood)}
+.form textarea{resize:vertical}
+.form__msg{min-height:20px;color:var(--oxblood);font-size:14px;margin:2px 0 10px;font-style:italic}
+.form .btn{width:100%;justify-content:center}
+.modal__hint{font-size:12.5px;color:var(--ink-faint);text-align:center;margin-top:14px;line-height:1.5}
+.co__summary{display:flex;justify-content:space-between;align-items:center;font-family:var(--ff-disp);
+  font-size:21px;padding:13px 0;border-top:1px dotted rgba(106,83,58,.45);margin:6px 0 14px}
+.co__ref{font-size:13px;color:var(--ink-faint);margin-top:8px}
+.co__summary{border-top:none;padding:4px 0;font-size:16px}
+.co__summary--total{border-top:1px dotted rgba(106,83,58,.45);margin-top:6px;padding-top:12px;font-size:21px}
+.co__locality-hint{display:block;margin-top:6px;font-size:12.5px;color:var(--olive);font-style:italic;letter-spacing:0;text-transform:none;font-weight:400}
+.auth__tabs{display:flex;gap:8px;margin:4px 0 18px}
+.auth__tab{flex:1;font-family:var(--ff-caps);font-size:12.5px;letter-spacing:.04em;padding:9px 6px;cursor:pointer;
+  border:1px solid rgba(106,83,58,.4);border-radius:2px;background:transparent;color:var(--ink-soft);transition:background .25s,color .25s}
+.auth__tab.is-on{background:var(--oxblood);color:var(--cream);border-color:var(--oxblood)}
+.auth__pane.is-hidden{display:none}
+#otpStep2.is-hidden{display:none}
+.form label small{font-weight:400;color:var(--ink-faint);letter-spacing:0;text-transform:none}
+#otpSend{width:100%;justify-content:center;margin-bottom:14px}
